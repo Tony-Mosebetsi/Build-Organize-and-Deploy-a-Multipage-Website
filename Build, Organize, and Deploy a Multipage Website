@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InnovateWeb Solutions - Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">InnovateWeb</div>
+        <nav class="main-nav">
+            <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="grid-layout">
+        <section class="hero">
+            <h1>Building the Future of Web Presence</h1>
+            <p>We combine modern design with powerful, responsive code to deliver exceptional digital experiences.</p>
+            <a href="services.html" class="cta-button">View Our Services</a>
+        </section>
+
+        <aside class="sidebar">
+            <h3>Why Choose Us?</h3>
+            <ul>
+                <li>Responsive Design</li>
+                <li>Clean Code</li>
+                <li>Fast Deployment</li>
+            </ul>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 InnovateWeb Solutions | Ready for Deployment</p>
+    </footer>
+
+    <script src="js/script.js"></script> 
+</body>
+</html>
+
+
+
+/* Core Styling & Variables */
+:root {
+    --primary: #007bff;
+    --dark: #343a40;
+    --light: #f8f9fa;
+}
+
+/* Flexbox for Header Navigation */
+header {
+    background-color: var(--dark);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-nav {
+    display: flex;
+}
+.nav-links {
+    display: flex; /* Flexbox for horizontal links */
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+/* ... (link and button styling) ... */
+.nav-toggle { display: none; } /* Hide on desktop */
+
+
+/* CSS Grid for Main Layout (Responsive) */
+.grid-layout {
+    display: grid;
+    /* Default: Single column layout for mobile-first design */
+    grid-template-areas: 
+        "hero"
+        "sidebar";
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hero { grid-area: hero; }
+.sidebar { grid-area: sidebar; }
+
+/* Desktop Breakpoint (Min 768px) */
+@media (min-width: 768px) {
+    .grid-layout {
+        /* Desktop: Two columns (3 parts for content, 1 part for sidebar) */
+        grid-template-columns: 3fr 1fr;
+        grid-template-areas: 
+            "hero sidebar";
+    }
+    /* Hide the toggle button when the navigation is fully visible */
+    .nav-toggle { display: none; } 
+}
+/* ... (Services page cards would use Flexbox or Grid) ... */
+
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // --- Interactive Element 1: Mobile Navigation Toggle ---
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (navToggle) {
+        navToggle.addEventListener('click', () => {
+            // Toggles a CSS class to show/hide the menu on mobile
+            navLinks.classList.toggle('active');
+        });
+    }
+
+    // --- Interactive Element 2: Contact Form Validation (Part 3) ---
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const formMessage = document.getElementById('formMessage');
+
+        const validateEmail = (email) => {
+            // Simple RegEx for email validation
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(String(email).toLowerCase());
+        };
+
+        const showError = (input, message) => {
+            const errorText = document.getElementById(input.id + 'Error');
+            errorText.textContent = message;
+            input.classList.add('invalid');
+        };
+
+        const clearError = (input) => {
+            const errorText = document.getElementById(input.id + 'Error');
+            errorText.textContent = '';
+            input.classList.remove('invalid');
+        };
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+            formMessage.style.display = 'none';
+
+            // Validate Name (min length 3)
+            if (nameInput.value.trim().length < 3) {
+                showError(nameInput, 'Name must be at least 3 characters.');
+                isValid = false;
+            } else {
+                clearError(nameInput);
+            }
+
+            // Validate Email
+            if (!validateEmail(emailInput.value)) {
+                showError(emailInput, 'Please enter a valid email address.');
+                isValid = false;
+            } else {
+                clearError(emailInput);
+            }
+            
+            // Final Feedback
+            if (isValid) {
+                formMessage.textContent = 'Success! Your inquiry has been sent.';
+                formMessage.className = 'validation-message success';
+                formMessage.style.display = 'block';
+                contactForm.reset();
+            } else {
+                formMessage.textContent = 'Please correct the errors above.';
+                formMessage.className = 'validation-message error';
+                formMessage.style.display = 'block';
+            }
+        });
+    }
+});
